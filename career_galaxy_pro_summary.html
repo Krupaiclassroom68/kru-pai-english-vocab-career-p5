@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Career Galaxy Pro Summary</title>
+<style>
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:
+radial-gradient(circle at 15% 10%, rgba(126,247,255,.22), transparent 24%),
+radial-gradient(circle at 85% 15%, rgba(255,233,120,.17), transparent 24%),
+linear-gradient(180deg,#4f2cff,#25104a,#140b33);
+color:white;
+overflow-x:hidden;
+}
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background-image:
+radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 1.6px),
+radial-gradient(circle, rgba(126,247,255,.7) 1px, transparent 1.8px);
+background-size:140px 140px,220px 220px;
+opacity:.38;
+pointer-events:none;
+animation:stars 90s linear infinite;
+}
+@keyframes stars{from{transform:translateY(0)}to{transform:translateY(260px)}}
+*{box-sizing:border-box}
+.wrap{max-width:1200px;margin:auto;padding:20px}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.glass{
+background:rgba(255,255,255,.085);
+border:1px solid rgba(255,255,255,.14);
+backdrop-filter:blur(12px);
+border-radius:30px;
+padding:24px;
+box-shadow:0 24px 60px rgba(0,0,0,.36);
+position:relative;
+z-index:1;
+}
+.start{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:24px;
+}
+.title{font-size:clamp(2.5rem,6vw,5rem);font-weight:900;line-height:.92;margin:18px 0 0;text-shadow:0 0 24px rgba(126,247,255,.35)}
+.subtitle{margin-top:16px;line-height:1.8;font-size:1.08rem;color:rgba(255,255,255,.88)}
+.feature{margin-top:14px;padding:14px;border-radius:20px;background:rgba(255,255,255,.055);font-weight:800}
+input{width:100%;padding:18px;border:none;border-radius:18px;font-size:1rem;font-weight:900;margin-top:16px}
+.buttons,.controls{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;justify-content:center}
+button{border:none;padding:15px 22px;border-radius:18px;font-weight:900;cursor:pointer;font-size:1rem;transition:.18s}
+button:hover{transform:translateY(-2px) scale(1.01)}
+.play{background:linear-gradient(180deg,#7ef7ff,#55a8ff);color:#071a36;flex:1}
+.review{background:linear-gradient(180deg,#fff6be,#ffe978);color:#302100}
+.control{background:linear-gradient(180deg,#ffffff,#dfeaff);color:#102441}
+.check{background:linear-gradient(180deg,#7ef7ff,#55a8ff);color:#081d36}
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.stats{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.label{opacity:.7;font-size:.85rem;font-weight:900}.value{font-size:2rem;font-weight:900}
+.arena{padding:24px;margin-top:14px;overflow:hidden}
+.slots{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px 0 30px;min-height:90px}
+.slot{width:64px;height:64px;background:rgba(255,255,255,.06);border:2px dashed rgba(255,255,255,.25);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;cursor:pointer}
+.slot.filled{background:linear-gradient(180deg,#fff6be,#ffe978);color:#2d2100}
+.letters{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;min-height:220px;align-items:center}
+.letter{
+width:84px;height:84px;border-radius:50%;
+background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.42), transparent 18%),linear-gradient(180deg,#7ef7ff,#7d8dff);
+border:4px solid rgba(255,255,255,.72);display:flex;align-items:center;justify-content:center;
+font-size:2rem;font-weight:900;color:#081b35;cursor:pointer;box-shadow:0 18px 34px rgba(0,0,0,.25);
+animation:float 5s ease-in-out infinite;
+}
+.letter:nth-child(2n){animation-duration:4.2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.popup{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:999}
+.popup.show{display:flex}
+.popup-box{background:linear-gradient(180deg,#fff7be,#ffe978);color:#231600;padding:40px;border-radius:30px;text-align:center;max-width:90vw;box-shadow:0 26px 60px rgba(0,0,0,.42)}
+.word{font-size:3rem;font-weight:900}.sentence{font-size:1.4rem;font-weight:900;margin-top:12px}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:20px;max-height:60vh;overflow:auto}
+.review-card{padding:16px;background:rgba(255,255,255,.06);border-radius:20px;text-align:center}
+.review-word{font-size:1.35rem;font-weight:900;margin-top:8px}.review-th{margin-top:8px;color:#ffe978;font-weight:900}.review-sentence{margin-top:10px;font-size:.95rem;font-weight:800}
+.summary{max-width:1200px;width:100%;padding:30px}
+.summary-hero{text-align:center;padding:28px;border-radius:28px;background:radial-gradient(circle at 20% 15%, rgba(126,247,255,.20), transparent 25%),radial-gradient(circle at 80% 15%, rgba(255,233,120,.18), transparent 25%),linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.16);margin-bottom:20px}
+.trophy{font-size:4.5rem;filter:drop-shadow(0 0 18px rgba(255,233,120,.45));animation:trophyPulse 1.4s ease-in-out infinite}
+@keyframes trophyPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.summary-title{font-size:clamp(2.2rem,6vw,5rem);font-weight:900;margin:8px 0;text-shadow:0 0 24px rgba(126,247,255,.35)}
+.score-big{display:inline-block;margin-top:10px;padding:14px 28px;border-radius:999px;background:linear-gradient(180deg,#fff7be,#ffe978);color:#231600;font-size:clamp(1.6rem,4vw,2.7rem);font-weight:900;box-shadow:0 18px 35px rgba(255,233,120,.22)}
+.summary-sub{margin-top:12px;font-size:1.08rem;font-weight:800;color:rgba(255,255,255,.84)}
+.summary-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px;max-height:48vh;overflow:auto;padding-right:4px}
+.summary-card{padding:16px;border-radius:22px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.summary-card .emoji{font-size:2rem}.summary-card .career{font-size:1.25rem;font-weight:900;margin-top:6px}.summary-card .thai{color:#ffe978;font-weight:900;margin-top:6px}.summary-card .sent{font-weight:800;margin-top:8px;color:rgba(255,255,255,.86);font-size:.95rem}
+@media(max-width:900px){
+.start,.hud{grid-template-columns:1fr}
+.slot{width:56px;height:56px;font-size:1.7rem}
+.letter{width:72px;height:72px;font-size:1.8rem}
+.word{font-size:2.2rem}.sentence{font-size:1.1rem}
+}
+@media(max-width:700px){
+.controls{display:grid;grid-template-columns:1fr;gap:10px}
+.controls button{width:100%;padding:14px 16px;font-size:.98rem}
+.buttons{display:grid;grid-template-columns:1fr}
+.buttons button{width:100%}
+.arena{padding:18px 14px}
+.letters{gap:12px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="popup" class="popup"><div class="popup-box"><div id="emoji" style="font-size:4rem"></div><div id="word" class="word"></div><div id="sentence" class="sentence"></div><div style="font-size:2rem;margin-top:10px">✨⭐✨</div></div></div>
+
+<script>
+const WORDS=[
+{word:"doctor",thai:"หมอ",emoji:"👨‍⚕️",sentence:"He is a doctor."},
+{word:"nurse",thai:"พยาบาล",emoji:"👩‍⚕️",sentence:"She is a nurse."},
+{word:"teacher",thai:"ครู",emoji:"👩‍🏫",sentence:"She is a teacher."},
+{word:"chef",thai:"เชฟ",emoji:"👨‍🍳",sentence:"He cooks food."},
+{word:"pilot",thai:"นักบิน",emoji:"👨‍✈️",sentence:"He flies a plane."},
+{word:"farmer",thai:"ชาวนา",emoji:"👨‍🌾",sentence:"He grows rice."},
+{word:"singer",thai:"นักร้อง",emoji:"🎤",sentence:"She sings songs."},
+{word:"dancer",thai:"นักเต้น",emoji:"💃",sentence:"She is a dancer."},
+{word:"driver",thai:"คนขับรถ",emoji:"🚗",sentence:"He drives a car."},
+{word:"artist",thai:"ศิลปิน",emoji:"🎨",sentence:"She draws pictures."}
+];
+
+const state={screen:"start",name:"",index:0,score:0,slots:[],pool:[],time:25,timer:null,hint:false,history:[]};
+let audioCtx=null;
+function getCtx(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}
+function sound(type="click"){const ctx=getCtx();if(!ctx)return;const now=ctx.currentTime;if(type==="click"){const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(520,now);o.frequency.exponentialRampToValueAtTime(760,now+.08);g.gain.setValueAtTime(.001,now);g.gain.exponentialRampToValueAtTime(.12,now+.01);g.gain.exponentialRampToValueAtTime(.001,now+.12);o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+.13)} if(type==="correct"){[523,659,784,1046].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(f,now+i*.07);g.gain.setValueAtTime(.001,now+i*.07);g.gain.exponentialRampToValueAtTime(.16,now+i*.07+.02);g.gain.exponentialRampToValueAtTime(.001,now+i*.07+.2);o.connect(g);g.connect(ctx.destination);o.start(now+i*.07);o.stop(now+i*.07+.22)})} if(type==="wrong"){const o=ctx.createOscillator(),g=ctx.createGain();o.type="sawtooth";o.frequency.setValueAtTime(220,now);o.frequency.exponentialRampToValueAtTime(90,now+.3);g.gain.setValueAtTime(.001,now);g.gain.exponentialRampToValueAtTime(.14,now+.02);g.gain.exponentialRampToValueAtTime(.001,now+.35);o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+.35)}}
+function speak(text,rate=.8){const msg=new SpeechSynthesisUtterance(text);msg.lang="en-US";msg.rate=rate;speechSynthesis.cancel();speechSynthesis.speak(msg)}
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function setup(){const current=WORDS[state.index];state.pool=shuffle(current.word.split("").map((l,i)=>({id:i+Math.random(),l})));state.slots=new Array(current.word.length).fill(null);state.time=25;state.hint=false;clearInterval(state.timer);state.timer=setInterval(()=>{state.time--;if(state.time<=0){sound("wrong");next()}render()},1000)}
+function startGame(){const input=document.getElementById("playerName");if(input)state.name=input.value;if(!state.name)state.name="Guest";state.index=0;state.score=0;state.history=[];state.screen="game";setup();render()}
+function pick(id){sound("click");const item=state.pool.find(p=>p.id==id);const idx=state.slots.findIndex(s=>s===null);if(idx===-1)return;state.slots[idx]=item.l;state.pool=state.pool.filter(p=>p.id!=id);render()}
+function removeSlot(i){if(!state.slots[i])return;sound("click");state.pool.push({id:Math.random(),l:state.slots[i]});state.slots[i]=null;render()}
+function clearSlots(){sound("click");state.slots.forEach(s=>{if(s)state.pool.push({id:Math.random(),l:s})});state.slots=state.slots.map(()=>null);render()}
+function showHint(){sound("click");state.hint=true;render()}
+function popup(item){document.getElementById("emoji").innerHTML=item.emoji;document.getElementById("word").innerHTML=item.word.toUpperCase();document.getElementById("sentence").innerHTML=item.sentence;document.getElementById("popup").classList.add("show");speak(item.sentence,.8);setTimeout(()=>document.getElementById("popup").classList.remove("show"),3200)}
+function check(){if(state.slots.includes(null))return;const answer=state.slots.join("");const current=WORDS[state.index];if(answer===current.word){sound("correct");popup(current);state.score+=state.hint?2:3;state.history.push(current);setTimeout(()=>next(),3300)}else{sound("wrong")}}
+function next(){clearInterval(state.timer);state.index++;if(state.index>=WORDS.length){state.screen="summary";render()}else{setup();render()}}
+function review(){state.screen="review";render()}
+function home(){clearInterval(state.timer);state.screen="start";render()}
+
+function render(){
+const app=document.getElementById("app");
+if(state.screen==="start"){
+app.innerHTML=`<div class="screen"><div class="wrap"><div class="glass start"><div><div style="display:inline-block;padding:10px 16px;border-radius:999px;background:rgba(126,247,255,.12);font-weight:900">🚀 CAREER GALAXY</div><h1 class="title">Future Career<br>Galaxy ✨</h1><div class="subtitle">เกมเรียงคำศัพท์อาชีพแห่งอนาคต 🌌<br>ตอบถูกแล้วจะโชว์ประโยคสั้นพร้อมเสียงอ่าน</div><div class="feature">👨‍⚕️ คำศัพท์อาชีพใช้จริง</div><div class="feature">🔊 มีเสียงกด เสียงถูก</div><div class="feature">✨ โชว์ประโยคหลังตอบถูก</div><div class="feature">🎮 ลูกบอลคำศัพท์ลื่นไหล</div></div><div class="glass"><div style="font-weight:900;margin-bottom:8px">PLAYER NAME</div><input id="playerName" placeholder="Type your name"><div class="buttons"><button class="review" onclick="sound('click');review()">📘 REVIEW</button><button class="play" onclick="startGame()">START MISSION</button></div><div style="text-align:center;font-size:5rem;margin-top:35px">👩‍🚀</div></div></div></div></div>`;
+}
+if(state.screen==="review"){
+app.innerHTML=`<div class="screen"><div class="glass summary"><h1 style="text-align:center;font-size:3rem">CAREER REVIEW 🚀</h1><div class="review-grid">${WORDS.map(w=>`<div class="review-card"><div style="font-size:2rem">${w.emoji}</div><div class="review-word">${w.word}</div><div class="review-th">${w.thai}</div><div class="review-sentence">${w.sentence}</div><div class="buttons"><button class="control" onclick="sound('click');speak('${w.word}')">🔊 Word</button><button class="control" onclick="sound('click');speak('${w.sentence}')">🔊 Sentence</button></div></div>`).join("")}</div><div class="buttons" style="margin-top:24px"><button class="control" onclick="home()">🏠 HOME</button><button class="play" onclick="startGame()">🎮 PLAY</button></div></div></div>`;
+}
+if(state.screen==="game"){
+const current=WORDS[state.index];
+app.innerHTML=`<div class="game"><div class="hud"><div class="glass card"><div class="stats"><div><div class="label">PLAYER</div><div class="value">${state.name}</div></div><div><div class="label">WORD</div><div class="value">${state.index+1}/${WORDS.length}</div></div><div><div class="label">SCORE</div><div class="value" style="color:#ffe978">${state.score}</div></div><div><div class="label">TIME</div><div class="value">${state.time}</div></div></div></div><div class="glass card"><div style="text-align:center;font-size:1.2rem;font-weight:900;margin-bottom:12px">Arrange the career word ✨</div><div style="text-align:center;min-height:30px;color:#ffe978;font-weight:900">${state.hint?current.emoji+" "+current.thai:""}</div></div></div><div class="glass arena"><div class="slots">${state.slots.map((s,i)=>`<div class="slot ${s?'filled':''}" onclick="removeSlot(${i})">${s?s:''}</div>`).join("")}</div><div class="letters">${state.pool.map(p=>`<div class="letter" onclick="pick('${p.id}')">${p.l}</div>`).join("")}</div><div class="controls"><button class="control" onclick="showHint()">💡 Meaning</button><button class="control" onclick="clearSlots()">🗑️ Clear</button><button class="check" onclick="check()">✅ Check</button></div></div></div>`;
+}
+if(state.screen==="summary"){
+const maxScore=WORDS.length*3;
+const percent=Math.round((state.score/maxScore)*100);
+const title=percent>=80?"CAREER MASTER!":"MISSION COMPLETE";
+const msg=percent>=80?"สุดยอดมาก! พร้อมปลดล็อกด่านอาชีพถัดไป 🚀":"เก่งแล้วจ้า ลองเล่นอีกครั้งเพื่อเก็บคะแนนเพิ่ม ✨";
+app.innerHTML=`<div class="screen"><div class="glass summary"><div class="summary-hero"><div class="trophy">${percent>=80?"🏆":"🌟"}</div><div class="summary-title">${title}</div><div class="score-big">${state.score} / ${maxScore} POINTS</div><div class="summary-sub">${state.name} • ${percent}% • ${msg}</div></div><div class="summary-list">${state.history.map(h=>`<div class="summary-card"><div class="emoji">${h.emoji}</div><div class="career">${h.word}</div><div class="thai">${h.thai}</div><div class="sent">${h.sentence}</div></div>`).join("")}</div><div class="buttons" style="margin-top:22px"><button class="review" onclick="review()">📘 REVIEW AGAIN</button><button class="play" onclick="home()">🏠 PLAY AGAIN</button></div></div></div>`;
+}
+}
+render();
+</script>
+</body>
+</html>
